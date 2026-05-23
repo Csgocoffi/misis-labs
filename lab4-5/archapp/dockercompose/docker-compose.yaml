@@ -114,13 +114,11 @@ services:
     ports:
       - "5672:5672"
       - "15672:15672"
-      - "15692:15692"  # По этому порту Prometheus может получить метрики
+      - "15692:15692"
     environment:
       RABBITMQ_DEFAULT_USER: guest
       RABBITMQ_DEFAULT_PASS: guest
-      RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS: "-rabbitmq_prometheus true" # Включает плагин для отдачи метрик
-    volumes:
-      - ./rabbitmq-data:/var/lib/rabbitmq
+    # УБРАЛИ volumes и RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS
     restart: unless-stopped
 
   # Сервис Prometheus
